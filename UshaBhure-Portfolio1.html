@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Usha Bhure | AWS DevOps Engineer</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      background-color: #f5f5f5;
+      color: #333;
+      scroll-behavior: smooth;
+    }
+    
+    header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #ffffff;
+      padding: 3rem 1rem;
+      text-align: center;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    
+    header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      color: #ffffff;
+    }
+    
+    header p {
+      font-size: 1.2rem;
+      margin-bottom: 0.3rem;
+    }
+    
+    .tagline {
+      font-style: italic;
+      font-size: 1rem;
+      margin-top: 0.5rem;
+      opacity: 0.9;
+    }
+    
+    .social-links {
+      margin: 1.5rem 0;
+    }
+    
+    .social-links a {
+      display: inline-block;
+      margin: 0 10px;
+      color: #ffffff;
+      font-size: 1.8rem;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+    
+    .social-links a:hover {
+      transform: translateY(-3px);
+      opacity: 0.8;
+    }
+    
+    nav {
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    
+    nav a {
+      margin: 0 15px;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+    
+    nav a:hover {
+      color: #ffd700;
+    }
+    
+    section {
+      background: #ffffff;
+      margin: 2rem auto;
+      max-width: 1000px;
+      padding: 2.5rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s ease;
+    }
+    
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    h2 {
+      color: #667eea;
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 3px solid #667eea;
+    }
+    
+    h2 i {
+      margin-right: 0.5rem;
+    }
+    
+    h3 {
+      color: #764ba2;
+      font-size: 1.3rem;
+      margin-top: 1.5rem;
+      margin-bottom: 0.8rem;
+    }
+    
+    p, li {
+      line-height: 1.8;
+      color: #555;
+    }
+    
+    ul {
+      margin-left: 1.5rem;
+    }
+    
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.2rem;
+      margin-top: 1.5rem;
+    }
+    
+    .skill-category {
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      padding: 1.3rem;
+      border-radius: 10px;
+      border-left: 5px solid #667eea;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .skill-category:hover {
+      transform: translateX(8px);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+    }
+    
+    .skill-category strong {
+      color: #667eea;
+      font-size: 1.1rem;
+      display: block;
+      margin-bottom: 0.7rem;
+    }
+    
+    .skill-category strong i {
+      margin-right: 0.5rem;
+    }
+    
+    .skill-category span {
+      color: #444;
+      font-size: 0.95rem;
+    }
+    
+    .cert-item {
+      background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+      padding: 1.8rem;
+      margin-bottom: 1.5rem;
+      border-radius: 10px;
+      border-left: 5px solid #667eea;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .cert-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+    
+    .cert-title {
+      color: #667eea;
+      font-size: 1.3rem;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+    }
+    
+    .cert-provider {
+      color: #764ba2;
+      font-style: italic;
+      margin-bottom: 0.8rem;
+      font-size: 1rem;
+    }
+    
+    .cert-description {
+      color: #666;
+      line-height: 1.7;
+      margin-bottom: 0.8rem;
+    }
+    
+    .cert-link {
+      display: inline-block;
+      color: #667eea;
+      text-decoration: none;
+      font-weight: bold;
+      margin-top: 0.5rem;
+      transition: color 0.3s ease;
+    }
+    
+    .cert-link:hover {
+      color: #764ba2;
+    }
+    
+    .cert-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 0.4rem 1rem;
+      border-radius: 25px;
+      font-size: 0.85rem;
+      margin-top: 0.5rem;
+      font-weight: bold;
+    }
+    
+    .edu-item {
+      background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+      padding: 1.5rem;
+      margin-bottom: 1.3rem;
+      border-radius: 10px;
+      border-left: 5px solid #764ba2;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .edu-item:hover {
+      transform: translateX(8px);
+      box-shadow: 0 5px 15px rgba(118, 75, 162, 0.3);
+    }
+    
+    .edu-degree {
+      color: #764ba2;
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+    }
+    
+    .edu-icon {
+      margin-right: 0.5rem;
+    }
+    
+    .edu-institution {
+      color: #555;
+      font-style: italic;
+      margin-bottom: 0.3rem;
+      font-size: 1rem;
+    }
+    
+    .edu-details {
+      color: #666;
+      font-size: 0.95rem;
+    }
+    
+    .project-card {
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      padding: 1.8rem;
+      margin: 1.3rem 0;
+      border-radius: 10px;
+      border-left: 5px solid #764ba2;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(118, 75, 162, 0.3);
+    }
+    
+    .project-card h3 {
+      margin-top: 0;
+      color: #764ba2;
+      font-size: 1.4rem;
+    }
+    
+    .project-card strong {
+      color: #667eea;
+    }
+    
+    .project-card ul {
+      margin-top: 1rem;
+    }
+    
+    footer {
+      text-align: center;
+      padding: 2.5rem;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #ffffff;
+      margin-top: 3rem;
+    }
+    
+    footer p {
+      color: #ffffff;
+      margin: 0.3rem 0;
+    }
+    
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2rem;
+      }
+      
+      nav a {
+        display: block;
+        margin: 0.5rem 0;
+      }
+      
+      section {
+        padding: 1.5rem;
+        margin: 1rem;
+      }
+      
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Usha Bhure</h1>
+    <p>AWS DevOps Engineer | Cloud Solutions Architect</p>
+    <p class="tagline">"Focused on automation, cloud efficiency, and continuous delivery"</p>
+
+    <div class="social-links">
+      <a href="https://www.linkedin.com/in/usha-bhure-5b53882a0" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+      <a href="https://github.com/Usha-1302" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+      <a href="mailto:ushabhure13@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+      <a href="tel:+919623956174" title="Phone"><i class="fas fa-phone"></i></a>
+    </div>
+
+    <nav>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#personal-info">Contact</a>
+    </nav>
+  </header>
+
+  <section id="about">
+    <h2><i class="fas fa-user"></i> About Me</h2>
+
+    <p>
+      AWS DevOps Engineer with 1+ years of hands-on experience in managing and deploying
+      highly available, secure, and resilient cloud infrastructure. Skilled in AWS services
+      such as EC2, S3, IAM, RDS, VPC, ELB, ECS, EKS, and Auto Scaling, along with CI/CD pipelines using
+      Jenkins, GitLab CI, and AWS CodePipeline. Proficient in Infrastructure as Code (Terraform, CloudFormation),
+      containerization (Docker), and orchestration using ECS and EKS. Strong experience with
+      AWS CloudWatch, CloudTrail, Prometheus, and Grafana for monitoring, alerting, troubleshooting, and cost
+      optimization. AWS Certified Solutions Architect Associate with a passion for automation, reliability, and continuous improvement.
+    </p>
+
+    <h3>Cloud & Infrastructure Management</h3>
+    <ul>
+      <li>Hands-on experience with AWS services including EC2, S3, Lambda, RDS, VPC, IAM, ECS, EKS, ECR, Route 53, SQS, SNS, DynamoDB, and CloudFormation</li>
+      <li>Experience with Docker containerization and Kubernetes (EKS) for microservices orchestration</li>
+      <li>Strong understanding of networking, load balancing (ELB), security groups, and high-availability architectures</li>
+      <li>Implemented auto-scaling strategies to optimize resource utilization and cost efficiency</li>
+    </ul>
+    
+    <h3>Infrastructure as Code (IaC) & Automation</h3>
+    <ul>
+      <li>Extensive experience using Terraform for infrastructure provisioning, scaling, and management across multiple environments</li>
+      <li>Worked with AWS CloudFormation to define and deploy cloud resources consistently</li>
+      <li>Proficient with Ansible for configuration management, automated patching, and deployment automation</li>
+      <li>Developed Python and Bash scripting for automation and infrastructure management tasks</li>
+    </ul>
+    
+    <h3>CI/CD & DevOps Pipeline Automation</h3>
+    <ul>
+      <li>Hands-on experience with Jenkins, GitHub Actions, GitLab CI/CD, and AWS CodePipeline</li>
+      <li>Implemented comprehensive CI/CD pipelines for automated build, test, and deployment processes</li>
+      <li>Integrated security scanning and quality checks into DevOps workflows</li>
+      <li>Reduced deployment time by 40% through pipeline optimization and automation</li>
+    </ul>
+    
+    <h3>Monitoring, Logging & Security Best Practices</h3>
+    <ul>
+      <li>Experience with monitoring and logging tools such as AWS CloudWatch, CloudTrail, Prometheus, Grafana, and ELK Stack</li>
+      <li>Deep understanding of IAM roles, policies, and least-privilege access controls</li>
+      <li>Implemented security best practices including encryption (SSL/TLS), network security (WAF, GuardDuty), OS hardening, and compliance audits</li>
+      <li>Configured proactive alerting systems for infrastructure health monitoring and incident response</li>
+    </ul>
+  </section>
+
+  <section id="skills">
+    <h2><i class="fas fa-code"></i> Technical Skills</h2>
+    
+    <div class="skills-grid">
+      <div class="skill-category">
+        <strong><i class="fas fa-cloud"></i> Cloud Platforms</strong>
+        <span>AWS (EC2, S3, RDS, VPC, IAM, ECS, EKS, ECR, CloudWatch, CloudTrail, WAF, GuardDuty, CodePipeline, CodeBuild, CodeDeploy, ELB, EFS, Route 53, SQS, SNS, DynamoDB, Security Groups, Auto Scaling, Lambda), Azure (exposure)</span>
+      </div>
+      
+      <div class="skill-category">
+        <strong><i class="fas fa-cogs"></i> DevOps & CI/CD</strong>
+        <span>Jenkins, GitLab CI, GitHub Actions, AWS CodePipeline, AWS CodeBuild, AWS CodeDeploy, Maven</span>
+      </div>
+      
+      <div class="skill-category">
+        <strong><i class="fas fa-code-branch"></i> Infrastructure as Code</strong>
+        <span>Terraform, CloudFormation, Ansible</span>
+      </div>
+      
+      <div class="skill-category">
+        <strong><i class="fas fa-cube"></i> Containers & Orchestration</strong>
+        <span>Docker, Kubernetes, Amazon ECS, Amazon EKS, Amazon ECR</span>
+      </div>
+      
+      <div class="skill-category">
+        <strong><i class="fas fa-chart-line"></i> Monitoring & Logging</strong>
+        <span>AWS CloudWatch, CloudTrail, ELK/EFK Stack, Prometheus, Grafana, Elastic APM</span>
+      </div>
+      
+      <div class="skill-category">
+        <strong><i class="fas fa-network-wired"></i> Networking</strong>
+        <span>VPC, VPN, Subnets, DNS, Load Balancing (ELB, ALB), TCP/IP, Security Groups, Firewalls, Route 53</span>
+      </div>
+      
+      <div class="skill-category">
+        <strong><i class="fab fa-git-alt"></i> Version Control</strong>
+        <span>Git, GitHub, GitLab, SVN</span>
+      </div>
+      
+      <div class="skill-category">
+        <strong><i class="fas fa-terminal"></i> Programming & Scripting</strong>
+        <span>Python, Bash, Shell Scripting, PowerShell (basic)</span>
+      </div>
+      
+      <div class="skill-category">
+        <strong><i class="fas fa-database"></i> Databases</strong>
+        <span>MySQL, MongoDB, Oracle, Amazon RDS, DynamoDB</span>
+      </div>
+      
+      <div class="skill-category">
+        <strong><i class="fas fa-server"></i> Operating Systems</strong>
+        <span>Linux (Ubuntu, Amazon Linux, CentOS), Windows Server</span>
+      </div>
+      
+      <div class="skill-category">
+        <strong><i class="fas fa-globe"></i> Web/App Servers</strong>
+        <span>Apache, Nginx, Tomcat</span>
+      </div>
+      
+      <div class="skill-category">
+        <strong><i class="fas fa-shield-alt"></i> Security</strong>
+        <span>IAM, OS Hardening, SSL/TLS, AWS WAF, GuardDuty, Compliance Audits</span>
+      </div>
+      
+      <div class="skill-category">
+        <strong><i class="fas fa-desktop"></i> Virtualization</strong>
+        <span>VMware, AWS EC2</span>
+      </div>
+      
+      <div class="skill-category">
+        <strong><i class="fas fa-tasks"></i> Project Management</strong>
+        <span>Jira, Agile/Scrum Methodology</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <h2><i class="fas fa-certificate"></i> Certifications</h2>
+    
+    <div class="cert-item">
+      <div class="cert-title">AWS Certified Solutions Architect – Associate 2025</div>
+      <div class="cert-provider">Amazon Web Services (AWS)</div>
+      <div class="cert-description">Validates expertise in designing distributed systems on AWS with focus on scalability, security, and cost optimization. Demonstrates advanced knowledge of AWS architecture best practices.</div>
+      <span class="cert-badge">Active 2025</span>
+    </div>
+    
+    <div class="cert-item">
+      <div class="cert-title">AWS Certified Cloud Practitioner</div>
+      <div class="cert-provider">Amazon Web Services (AWS)</div>
+      <div class="cert-description">Foundational understanding of AWS Cloud, services, and terminology. Covers cloud concepts, AWS services, security, architecture, pricing, and support.</div>
+      <a href="https://drive.google.com/file/d/1fbR7Rut8WsNPKkV9QVxVFC7uD6KD-liJ/view?usp=sharing" target="_blank" class="cert-link">
+        <i class="fas fa-external-link-alt"></i> Verify Credential
+      </a>
+    </div>
+    
+    <div class="cert-item">
+      <div class="cert-title">AWS Cloud Technical Essentials</div>
+      <div class="cert-provider">Amazon Web Services (AWS)</div>
+      <div class="cert-description">Comprehensive knowledge of AWS core services and cloud fundamentals. Covers compute, storage, database, networking, and security services.</div>
+    </div>
+    
+    <div class="cert-item">
+      <div class="cert-title">AWS Cloud Solution Architect</div>
+      <div class="cert-provider">Coursera</div>
+      <div class="cert-description">Advanced cloud architecture design and implementation principles. Focuses on building scalable, reliable, and cost-effective cloud solutions.</div>
+      <a href="https://www.coursera.org/account/accomplishments/verify/YJ1RV6IYMVYB" target="_blank" class="cert-link">
+        <i class="fas fa-external-link-alt"></i> Verify Credential
+      </a>
+    </div>
+    
+    <div class="cert-item">
+      <div class="cert-title">AWS Certified Solutions Architect Associate - Complete Course</div>
+      <div class="cert-provider">Udemy</div>
+      <div class="cert-description">Comprehensive training in AWS architecture best practices and exam preparation. Covers all domains required for the certification exam.</div>
+      <a href="https://www.udemy.com/certificate/UC-47bc29e1-bc6d-42fa-899e-b4b013826679/" target="_blank" class="cert-link">
+        <i class="fas fa-external-link-alt"></i> View Certificate
+      </a>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2><i class="fas fa-briefcase"></i> Professional Experience</h2>
+    
+    <h3>Cloud Engineer | PatSeer</h3>
+    <p><em>September 2024 – Present | Baner, Pune, India</em></p>
+    
+    <ul>
+      <li><strong>AWS Infrastructure Management:</strong> Proficiently managed AWS services including EC2, S3, VPC, ELB, EFS, ECR, ECS, CloudWatch, Route 53, SQS, SNS, and DynamoDB, optimizing configurations for high performance and scalability with 99.9% uptime</li>
+      
+      <li><strong>CI/CD Pipeline Development:</strong> Designed and implemented robust CI/CD pipelines using AWS CodePipeline, CodeBuild, and Jenkins, automating build, test, and deployment processes to enhance application efficiency by 40%</li>
+      
+      <li><strong>Infrastructure as Code:</strong> Developed one-click deployment processes using Terraform to automate provisioning and deployment of infrastructure including EC2, S3, VPC, networking, state management across 20+ resources</li>
+      
+      <li><strong>Linux & DevOps Administration:</strong> Administered and maintained Linux servers, AWS services, and DevOps tools. Used Ansible for infrastructure configuration management and VM patching</li>
+      
+      <li><strong>Database Management:</strong> Demonstrated expertise in managing AWS databases including RDS, DynamoDB, and MongoDB, optimizing performance and implementing robust backup and recovery mechanisms</li>
+      
+      <li><strong>Container Orchestration:</strong> Orchestrated and managed Docker containers in AWS environments using Amazon ECS and EKS, employing best practices for orchestration, networking, and security</li>
+      
+      <li><strong>Monitoring & Recovery:</strong> Implemented AWS CloudWatch and CloudTrail for proactive server monitoring, enabling swift response and recovery from potential issues</li>
+      
+      <li><strong>Security & Compliance:</strong> Implemented security best practices including IAM policies, AWS WAF, GuardDuty, OS hardening, and SSL/TLS to ensure compliance</li>
+      
+      <li><strong>Cost Optimization:</strong> Reduced AWS costs by 25% through analyzing usage patterns, implementing resource tagging, right-sizing strategies, and auto-scaling policies</li>
+      
+      <li><strong>Team Collaboration & Training:</strong> Collaborated with cross-functional teams using Agile methodology. Conducted training sessions for team members on Linux administration and AWS services</li>
+    </ul>
+  </section>
+
+  <section id="projects">
+    <h2><i class="fas fa-project-diagram"></i> Projects</h2>
+    
+    <div class="project-card">
+      <h3>Cloud Monitoring & Anomaly Detection System</h3>
+      <p><strong>Technologies:</strong> Python, AWS CloudWatch, Grafana, Prometheus, ELK Stack</p>
+      <ul>
+        <li>Developed Python automation scripts for anomaly detection in cloud metrics and logs, enabling proactive identification of infrastructure issues</li>
+        <li>Integrated CloudWatch pipelines with Grafana dashboards for real-time visualization and comprehensive monitoring</li>
+        <li>Implemented advanced monitoring solutions using Prometheus and ELK Stack for distributed system observability</li>
+        <li>Reduced incident response time by 35% through automated anomaly detection and intelligent alerting</li>
+      </ul>
+    </div>
+    
+    <div class="project-card">
+      <h3>Infrastructure Automation with Terraform</h3>
+      <p><strong>Technologies:</strong> Terraform, AWS (EC2, S3, VPC, RDS), CloudFormation, Ansible</p>
+      <ul>
+        <li>Designed and implemented one-click deployment infrastructure using Terraform for automated provisioning of multi-tier AWS architectures</li>
+        <li>Created reusable Terraform modules for EC2 instances, VPC networking, S3 buckets, RDS databases, and security configurations</li>
+        <li>Implemented state management best practices and remote backends for team collaboration</li>
+        <li>Reduced infrastructure deployment time by 60% and eliminated manual configuration errors</li>
+      </ul>
+    </div>
+    
+    <div class="project-card">
+      <h3>Containerized Microservices Migration</h3>
+      <p><strong>Technologies:</strong> Docker, Kubernetes, Amazon ECS, Amazon EKS, ECR, Jenkins</p>
+      <ul>
+        <li>Led migration of legacy monolithic applications to containerized microservices architecture on AWS ECS/EKS</li>
+        <li>Implemented Docker containerization strategies and created optimized container images stored in Amazon ECR</li>
+        <li>Configured Kubernetes clusters for automated scaling, service discovery, and load balancing</li>
+        <li>Integrated CI/CD pipelines for automated container builds and deployments, reducing deployment time by 40%</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2><i class="fas fa-graduation-cap"></i> Education</h2>
+    
+    <div class="edu-item">
+      <div class="edu-degree"><i class="fas fa-university edu-icon"></i>Bachelor of Engineering in Computer Engineering</div>
+      <div class="edu-institution">Suryodaya College of Engineering & Technology, Pune</div>
+      <div class="edu-details">RTM Nagpur University | July 2021 – August 2023</div>
+    </div>
+    
+    <div class="edu-item">
+      <div class="edu-degree"><i class="fas fa-school edu-icon"></i>Diploma in Computer Engineering</div>
+      <div class="edu-institution">Late. Vasantdada Polytechnic College, Maharashtra</div>
+      <div class="edu-details">MSBTE | July 2017 – June 2020</div>
+    </div>
+    
+    <div class="edu-item">
+      <div class="edu-degree"><i class="fas fa-book edu-icon"></i>HSC (12th Standard) - General Science</div>
+      <div class="edu-institution">Vishwas Madhyamik Vidyalay and Jr. College</div>
+      <div class="edu-details">Maharashtra State Board | July 2015 – July 2017</div>
+    </div>
+    
+    <div class="edu-item">
+      <div class="edu-degree"><i class="fas fa-book-open edu-icon"></i>SSC (10th Standard)</div>
+      <div class="edu-institution">Vishwas Madhyamik Vidyalaya and Jr. College</div>
+      <div class="edu-details">Maharashtra State Board | May 2015</div>
+    </div>
+  </section>
+
+  <section id="achievements">
+    <h2><i class="fas fa-trophy"></i> Key Achievements</h2>
+    <ul>
+      <li><strong>Infrastructure Automation:</strong> Reduced infrastructure deployment time by 60% through automation using Terraform and Ansible</li>
+      <li><strong>High Availability:</strong> Achieved 99.9% system uptime through comprehensive monitoring, alerting, and disaster recovery processes</li>
+      <li><strong>Microservices Migration:</strong> Successfully migrated legacy applications to containerized microservices architecture on AWS ECS, improving scalability by 40%</li>
+      <li><strong>Cost Optimization:</strong> Optimized cloud infrastructure costs by 25% through resource right-sizing and auto-scaling policies</li>
+      <li><strong>CI/CD Enhancement:</strong> Automated build, test, and deployment processes using Jenkins and AWS CodePipeline</li>
+      <li><strong>Security Implementation:</strong> Implemented comprehensive security best practices including IAM policies, AWS WAF, and GuardDuty</li>
+      <li><strong>Monitoring Excellence:</strong> Enhanced system visibility through AWS CloudWatch, Prometheus, and Grafana dashboards</li>
+      <li><strong>Team Leadership:</strong> Conducted training sessions for team members on Linux administration and AWS services</li>
+    </ul>
+  </section>
+
+  <section id="personal-info">
+    <h2><i class="fas fa-id-card"></i> Personal Information</h2>
+    <p><strong>Date of Birth:</strong> 13 February 2000</p>
+    <p><strong>Languages:</strong> English, Marathi, Hindi</p>
+    <p><strong>Gender:</strong> Female</p>
+    <p><strong>Location:</strong> Pune, Maharashtra, India</p>
+    <p><strong>Contact:</strong> +91 9623956174</p>
+    <p><strong>Email:</strong> ushabhure13@gmail.com</p>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Usha Bhure. All rights reserved.</p>
+    <p>AWS Certified Solutions Architect Associate | Cloud Engineer | DevOps Specialist</p>
+  </footer>
+
+  <script>
+    const sections = document.querySelectorAll("section");
+    const options = { threshold: 0.1 };
+    
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, options);
+
+    sections.forEach(section => observer.observe(section));
+  </script>
+</body>
+</html>
